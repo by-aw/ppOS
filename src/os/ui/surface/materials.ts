@@ -1,0 +1,22 @@
+export interface DropShadow {
+    x: number
+    y: number
+    radius: number
+    color: string
+    opacity: number
+}
+
+export interface Material {
+    blur: string
+    fills: readonly string[]
+    shadows: readonly DropShadow[]
+}
+
+export const DOCK_MATERIAL: Material = {
+    blur: 'backdrop-blur-[22px]',
+    fills: ['bg-[#ff0000]/7', 'bg-black/35'],
+    shadows: [
+        { x: 0, y: -13.31, radius: 89.78, color: '#000000', opacity: 0.04 },
+        { x: 0, y: 28, radius: 41.12, color: '#000000', opacity: 0.41 },
+    ],
+}

@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "@fontsource-variable/tasa-explorer";
+
+@font-face {
+    font-family: 'Google Sans Flex';
+    font-weight: 600;
+    font-display: block;
+    src: url('./os/apps/calculator/assets/fonts/google-sans-flex-ac.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'PP NeueBit';
+    font-weight: 700;
+    font-display: block;
+    src: url('./os/apps/calculator/assets/fonts/pp-neuebit-bold.woff2') format('woff2');
+}
+
+@theme {
+    --color-primary: #000000;
+    --font-clock: 'TASA Explorer Variable', 'TASA Explorer', ui-sans-serif, system-ui, sans-serif;
+    --font-sans-flex: 'Google Sans Flex', sans-serif;
+    --font-neuebit: 'PP NeueBit', monospace;
+    --ease-app-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+    html,
+    body {
+        margin: 0;
+        background: var(--color-white);
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+    }
+
+    @media (width < 48rem) {
+        html,
+        body {
+            background: var(--color-black);
+        }
+    }
+}
+
+@property --icon-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@property --fov-reach {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 0%;
+}
+
+.fov-blur {
+    mask-image: radial-gradient(
+        circle farthest-corner at 50% 50%,
+        black calc(var(--fov-reach) - 45%),
+        transparent var(--fov-reach)
+    );
+}
+
+.icon-hover-motion {
+    transition:
+        transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        scale var(--icon-press-duration, 120ms) cubic-bezier(0.33, 1, 0.68, 1),
+        filter var(--icon-press-duration, 120ms) cubic-bezier(0.33, 1, 0.68, 1),
+        --icon-angle 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon-pressable:active {
+    scale: var(--icon-press-scale, 1);
+    filter: brightness(var(--icon-press-brightness, 1));
+}
+
+.icon-parallax {
+    transition:
+        transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+        --icon-angle 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-layer[data-phase='launching'],
+.app-layer[data-phase='entering'],
+.app-layer[data-phase='closing'] {
+    will-change: opacity, scale, filter, clip-path;
+    pointer-events: none;
+}
+
+.app-layer[data-phase='launching'] {
+    opacity: 0;
+}
+
+[data-statusbar-probe] {
+    pointer-events: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .icon-hover-motion,
+    .icon-parallax {
+        transition: none;
+    }
+}
