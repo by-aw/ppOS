@@ -115,7 +115,7 @@ function isNumberField(key: LayerField): key is (typeof NUMBER_FIELDS)[number] {
 }
 
 function isBlend(value: LayerPatch[LayerField]): value is IconBlend {
-    return value === 'normal' || value === 'plus-lighter' || value === 'screen' || value === 'overlay'
+    return value === 'normal' || value === 'plus-lighter' || value === 'screen' || value === 'overlay' || value === 'soft-light'
 }
 
 function round(value: number) {

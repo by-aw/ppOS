@@ -16,8 +16,9 @@ export type AppIconId =
     | 'music'
     | 'calculator'
     | 'health'
+    | 'build'
 
-export type IconBlend = 'normal' | 'plus-lighter' | 'screen' | 'overlay'
+export type IconBlend = 'normal' | 'plus-lighter' | 'screen' | 'overlay' | 'soft-light'
 
 export type IconHover = 'pull'
 

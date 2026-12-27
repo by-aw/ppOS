@@ -27,7 +27,7 @@ export function lerp(from: number, to: number, progress: number) {
 
 const SCREEN_FRAME: WindowFrame = { x: 0, y: 0, width: SCREEN_WIDTH, height: SCREEN_HEIGHT, radius: SCREEN_CORNER_RADIUS }
 
-function iconFrame(origin: LaunchOrigin): WindowFrame {
+export function iconFrame(origin: LaunchOrigin): WindowFrame {
     const half = origin.size / 2
     return { x: origin.x - half, y: origin.y - half, width: origin.size, height: origin.size, radius: half }
 }
@@ -44,7 +44,7 @@ function liftedFrame(settings: IosSettings): WindowFrame {
     }
 }
 
-function mixFrame(from: WindowFrame, to: WindowFrame, progress: number): WindowFrame {
+export function mixFrame(from: WindowFrame, to: WindowFrame, progress: number): WindowFrame {
     return {
         x: lerp(from.x, to.x, progress),
         y: lerp(from.y, to.y, progress),

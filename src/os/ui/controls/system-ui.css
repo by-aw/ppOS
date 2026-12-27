@@ -1,0 +1,9 @@
+.system-art { position: absolute; max-width: none; pointer-events: none; }
+.system-button { position: relative; width: 78px; height: 78px; flex: none; border: 0; padding: 0; border-radius: 999px; cursor: pointer; color: #565656; transition: transform 160ms ease, filter 160ms ease; }
+.system-button:active { transform: scale(.94); filter: brightness(.97); }
+.system-button:focus-visible, .system-key:focus-visible { outline: 3px solid #79bd16; outline-offset: 4px; }
+.system-button:disabled { opacity: .4; cursor: default; }
+.system-toolbar { position: absolute; inset: 55px 59px auto; display: flex; align-items: center; justify-content: space-between; height: 78px; z-index: 3; }
+.system-toolbar h1 { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 25px; line-height: .92; font-weight: 500; color: #565656; white-space: nowrap; letter-spacing: -.5px; pointer-events: none; }
+.system-footer { position: relative; flex: none; }
+.system-footer[data-swipe-dismiss] { touch-action: none; }@media (prefers-reduced-motion: reduce) { .system-button { transition: none; } }

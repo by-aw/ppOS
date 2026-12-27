@@ -19,6 +19,7 @@ interface Mover {
     effect: KeyframeEffect | null
     body: Body
     fromScale: number
+    toScale: number
     fromX: number
     fromY: number
     toX: number
@@ -144,14 +145,14 @@ function solve(movers: readonly Mover[]) {
     for (let step = 0; step < 4; step++) collide(movers)
 }
 
-function placedScale(mover: Mover, t: number, targetScale: number) {
-    return mover.fromScale + (targetScale - mover.fromScale) * t
+function placedScale(mover: Mover, t: number) {
+    return mover.fromScale + (mover.toScale - mover.fromScale) * t
 }
 
-function follow(movers: readonly Mover[], t: number, targetScale: number, portion: number) {
+function follow(movers: readonly Mover[], t: number, portion: number) {
     let travel = 0
     for (const mover of movers) {
-        const scale = placedScale(mover, t, targetScale)
+        const scale = placedScale(mover, t)
         const circle = readCircle(mover.node, scale)
         mover.body.radius = circle.radius
         mover.body.ox = circle.ox
@@ -185,11 +186,11 @@ function follow(movers: readonly Mover[], t: number, targetScale: number, portio
     solve(movers)
 }
 
-function paint(movers: readonly Mover[], t: number, targetScale: number) {
+function paint(movers: readonly Mover[], t: number) {
     for (const mover of movers) {
         const frame: Keyframe = {
             translate: `${mover.body.x}px ${mover.body.y}px`,
-            scale: placedScale(mover, t, targetScale),
+            scale: placedScale(mover, t),
         }
         mover.effect?.setKeyframes([frame, frame])
     }
@@ -203,9 +204,13 @@ export function pressPulse(root: HTMLElement, pressed: HTMLElement, settings: Pu
         const dx = focus.x - rest.x
         const dy = focus.y - rest.y
         const pose = readPose(node)
-        const k = pull(Math.hypot(dx, dy))
+        const distance = Math.hypot(dx, dy)
+        const k = pull(distance)
+        // Match the pull's reach while keeping press depth independent of pull strength.
+        const pressDepth = node === pressed ? 1.75 : Math.exp(-distance / settings.convergeReach)
+        const toScale = Math.max(0.1, 1 + (settings.convergeScale - 1) * pressDepth)
         const circle = readCircle(node, pose.scale)
-        return { node, pose, rest, pinned: node === pressed, toX: dx * k, toY: dy * k, pull: k, circle }
+        return { node, pose, rest, pinned: node === pressed, toScale, toX: dx * k, toY: dy * k, pull: k, circle }
     })
     take(root)
 
@@ -219,6 +224,7 @@ export function pressPulse(root: HTMLElement, pressed: HTMLElement, settings: Pu
             effect: effect instanceof KeyframeEffect ? effect : null,
             pinned: snap.pinned,
             fromScale: snap.pose.scale,
+            toScale: snap.toScale,
             fromX: snap.pose.x,
             fromY: snap.pose.y,
             toX: snap.toX,
@@ -242,7 +248,6 @@ export function pressPulse(root: HTMLElement, pressed: HTMLElement, settings: Pu
         }
     })
     const duration = settings.convergeDuration
-    const targetScale = settings.convergeScale
     const start = performance.now()
     let eased = 0
     let last = start
@@ -255,8 +260,8 @@ export function pressPulse(root: HTMLElement, pressed: HTMLElement, settings: Pu
         const dt = now - last
         last = now
         const portion = eased >= 1 ? 1 - Math.exp(-dt / 180) : Math.max(0, (t - eased) / (1 - eased))
-        follow(movers, t, targetScale, portion)
-        paint(movers, t, targetScale)
+        follow(movers, t, portion)
+        paint(movers, t)
         eased = t
         handle = requestAnimationFrame(step)
     }

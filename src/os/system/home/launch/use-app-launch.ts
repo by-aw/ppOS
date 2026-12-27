@@ -24,7 +24,9 @@ export function useAppLaunch() {
 
     const reveal = useCallback(
         (startTime: number | null) =>
-            setState((current) => (current.app ? { ...current, phase: 'entering', startTime } : current)),
+            setState((current) =>
+                current.app && current.phase === 'launching' ? { ...current, phase: 'entering', startTime } : current,
+            ),
         [],
     )
 

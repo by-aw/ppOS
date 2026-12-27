@@ -19,15 +19,6 @@ const DOTS = [
 ] as const
 
 const VIEW_BOX = 510
-const IDLE_FRAMES = 12
-
-function toViewBox(transform: string, width: number) {
-    if (transform === 'none' || width === 0) return 'none'
-    const { a, b, c, d, e, f } = new DOMMatrixReadOnly(transform)
-    const unit = VIEW_BOX / width
-    return `matrix(${a}, ${b}, ${c}, ${d}, ${e * unit}, ${f * unit})`
-}
-
 export default function CalendarDots({ source }: { source: RefObject<HTMLImageElement | null> }) {
     const maskId = useId()
     const maskRef = useRef<SVGGElement>(null)
@@ -37,28 +28,15 @@ export default function CalendarDots({ source }: { source: RefObject<HTMLImageEl
         const mask = maskRef.current
         if (!glyph || !mask) return
 
-        let frame = 0
-        let idle = 0
-        let applied = ''
-        const tick = () => {
-            const next = toViewBox(getComputedStyle(glyph).transform, glyph.offsetWidth)
-            if (next !== applied) {
-                mask.style.transform = next
-                applied = next
-                idle = 0
-            } else {
-                idle += 1
-            }
-            if (idle < IDLE_FRAMES) frame = requestAnimationFrame(tick)
-        }
-        tick()
-        return () => cancelAnimationFrame(frame)
+        // The mask and glyph share the same view box. Copy the authored
+        // transform instead of polling computed styles until the icon settles.
+        mask.style.transform = glyph.style.transform
     })
 
     return (
         <svg viewBox={`0 0 ${VIEW_BOX} ${VIEW_BOX}`} className='pointer-events-none absolute inset-0 size-full overflow-visible' style={{ zIndex: 4 }}>
             <mask id={maskId} maskUnits='userSpaceOnUse'>
-                <g ref={maskRef} style={{ transformOrigin: 'center', transformBox: 'view-box' }}>
+                <g data-calendar-mask ref={maskRef} style={{ transformOrigin: 'center', transformBox: 'view-box' }}>
                     <path transform='translate(87.266 212.718)' d={PAGE} fill='white' />
                 </g>
             </mask>

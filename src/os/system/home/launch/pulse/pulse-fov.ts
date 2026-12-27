@@ -1,16 +1,12 @@
 import { springTiming } from '../../../../../lib/spring'
-import { closingOrigin } from '../exit-motion'
 import type { IosSettings, PulseSettings } from '../launch-settings'
-import { syncStart, type LaunchOrigin } from '../motion-utils'
-import { closeTiming } from '../window-frame'
 
 export const FOV_ATTRIBUTE = 'data-fov-blur'
 
 const FOV_SELECTOR = `:scope > [${FOV_ATTRIBUTE}]`
-const FOV_PROPERTY = '--fov-reach'
+export const FOV_PROPERTY = '--fov-reach'
 const FOV_CLEAR = '0%'
 const FOV_FULL = '160%'
-const CLEAR_EASING = 'cubic-bezier(0.4, 0, 0.6, 1)'
 
 function fovLayer(home: HTMLElement) {
     return home.parentElement?.querySelector<HTMLElement>(FOV_SELECTOR) ?? null
@@ -24,25 +20,33 @@ function fovKeyframes(blur: number, from: string, to: string): Keyframe[] {
     ]
 }
 
-export function blurFovIn(home: HTMLElement, settings: PulseSettings, ios: IosSettings, startTime: number | null) {
+export function holdFov(home: HTMLElement, blur: number) {
     const layer = fovLayer(home)
     if (!layer) return
+    for (const animation of layer.getAnimations()) animation.cancel()
+    layer.style.visibility = 'visible'
+    layer.style.backdropFilter = `blur(${blur}px)`
+    layer.style.setProperty(FOV_PROPERTY, FOV_FULL)
+}
+
+export function blurFovIn(home: HTMLElement, settings: PulseSettings, ios: IosSettings) {
+    const layer = fovLayer(home)
+    if (!layer) return []
     const animation = layer.animate(fovKeyframes(settings.homeBlur, FOV_CLEAR, FOV_FULL), {
         ...springTiming(ios.spring),
         fill: 'forwards',
     })
-    syncStart([animation], startTime)
+    return [animation]
 }
 
-export function clearFov(home: HTMLElement, origin: LaunchOrigin, settings: PulseSettings, ios: IosSettings) {
+export function clearFov(home: HTMLElement, settings: PulseSettings, ios: IosSettings) {
     const layer = fovLayer(home)
     if (!layer) return []
-    const { duration } = closeTiming(closingOrigin(origin), ios)
+    const [from, to] = fovKeyframes(settings.homeBlur, FOV_FULL, FOV_CLEAR)
     return [
-        layer.animate(fovKeyframes(settings.homeBlur, FOV_FULL, FOV_CLEAR), {
-            duration,
-            easing: CLEAR_EASING,
-            fill: 'backwards',
+        layer.animate([{ ...from, visibility: 'visible' }, { ...to, visibility: 'hidden' }], {
+            ...springTiming(ios.spring),
+            fill: 'both',
         }),
     ]
 }

@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useRef, type RefObject } from 'react'
 import { cn } from '../../../lib/cn'
 import type { AppIconId } from '../../icons/types'
 import Dock from './dock'
@@ -12,15 +12,26 @@ import { usePressStyle } from './launch/use-press-style'
 import wallpaper from '/wallpaper-1.png'
 
 type HomeScreenProps = {
+    rootRef: RefObject<HTMLDivElement | null>
+    covered: boolean
+    suspendFov: boolean
     returnIcon: AppIconId | null
     returnOrigin: LaunchOrigin | null
     onLaunch: (id: AppIconId, origin: LaunchOrigin) => void
     onLaunched: (startTime: number | null) => void
 }
 
-export default function HomeScreen({ returnIcon, returnOrigin, onLaunch, onLaunched }: HomeScreenProps) {
-    const rootRef = useRef<HTMLDivElement>(null)
+export default function HomeScreen({
+    rootRef,
+    covered,
+    suspendFov,
+    returnIcon,
+    returnOrigin,
+    onLaunch,
+    onLaunched,
+}: HomeScreenProps) {
     const launchingRef = useRef(false)
+    if (!covered) launchingRef.current = false
     const pressStyle = usePressStyle()
     const returning = returnIcon !== null
     const pulsePress = usePulsePress(rootRef)
@@ -36,26 +47,31 @@ export default function HomeScreen({ returnIcon, returnOrigin, onLaunch, onLaunc
             onLaunch(id, launch.origin)
             void launch.reveal.then(onLaunched)
         },
-        [returning, onLaunch, onLaunched],
+        [rootRef, returning, onLaunch, onLaunched],
     )
 
     return (
         <>
             <div
                 ref={rootRef}
-                className={cn('absolute inset-0 pt-27.5', returning && 'pointer-events-none')}
+                className={cn('absolute inset-0 pt-27.5', (covered || returning) && 'pointer-events-none')}
                 style={pressStyle}
                 onPointerDown={pulsePress}
             >
                 <HomeGrid onOpen={open} />
                 <Dock />
                 <img
+                    data-pulse-wallpaper=''
                     src={wallpaper}
                     className='absolute -left-[87px] -top-[97px] -z-10 h-[1213px] w-[677px] max-w-none'
                     draggable={false}
                 />
             </div>
-            <div {...{ [FOV_ATTRIBUTE]: '' }} className='fov-blur pointer-events-none absolute inset-0' />
+            <div
+                {...{ [FOV_ATTRIBUTE]: '' }}
+                // Keep the masked backdrop out of rendering after its clear effect is released.
+                className={cn('fov-blur pointer-events-none absolute inset-0', (suspendFov || !covered) && 'invisible')}
+            />
         </>
     )
 }

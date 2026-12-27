@@ -30,6 +30,19 @@
         background: var(--color-white);
         overscroll-behavior: none;
         -webkit-tap-highlight-color: transparent;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    img,
+    svg,
+    picture,
+    video,
+    canvas {
+        -webkit-user-drag: none;
+        -webkit-touch-callout: none;
         user-select: none;
     }
 
@@ -80,6 +93,23 @@
         --icon-angle 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Hover is already interpolated by HoverMotion. Retargeting native transform
+   transitions every frame reuses stale starting values in WebKit (#304741). */
+.icon-grid-motion .icon-hover-motion {
+    transition:
+        scale var(--icon-press-duration, 120ms) cubic-bezier(0.33, 1, 0.68, 1),
+        filter var(--icon-press-duration, 120ms) cubic-bezier(0.33, 1, 0.68, 1),
+        --icon-angle 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.icon-grid-motion .icon-parallax {
+    transition-property: --icon-angle;
+}
+
+.icon-grid-motion .icon-art {
+    transition-property: opacity;
+}
+
 .app-layer[data-phase='launching'],
 .app-layer[data-phase='entering'],
 .app-layer[data-phase='closing'] {
@@ -97,7 +127,8 @@
 
 @media (prefers-reduced-motion: reduce) {
     .icon-hover-motion,
-    .icon-parallax {
+    .icon-parallax,
+    .icon-grid-motion .icon-art {
         transition: none;
     }
 }

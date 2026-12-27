@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import type { Spring } from '../../../../lib/spring'
 
-export type LaunchStyle = 'ripple' | 'pop' | 'ios' | 'pulse'
+export type LaunchStyle = 'ripple' | 'pop' | 'ios' | 'pulse' | 'pulse-v2'
 
 export interface RippleSettings {
     pressDuration: number
@@ -57,11 +57,12 @@ export interface PulseSettings {
     homeBlur: number
 }
 
-export function morphsFromIcon(style: LaunchStyle): style is 'ios' | 'pulse' {
-    return style === 'ios' || style === 'pulse'
+export function morphsFromIcon(style: LaunchStyle): style is 'ios' | 'pulse' | 'pulse-v2' {
+    return style === 'ios' || style === 'pulse' || style === 'pulse-v2'
 }
 
 export function homeMorphSettings(settings: LaunchSettings): IosSettings {
+    if (settings.style === 'pulse-v2') return { ...settings.ios, homeScale: 1, homeBlur: 0, homeBrightness: 1 }
     if (settings.style !== 'pulse') return settings.ios
     return { ...settings.ios, homeScale: settings.pulse.homeScale, homeBlur: 0 }
 }
@@ -75,12 +76,12 @@ export interface LaunchSettings {
 }
 
 export const DEFAULT_LAUNCH_SETTINGS: LaunchSettings = {
-    style: 'pulse',
+    style: 'pulse-v2',
     pulse: {
         convergeDuration: 220,
         convergeStrength: 0.45,
         convergeReach: 300,
-        convergeScale: 0.96,
+        convergeScale: 0.88,
         release: { response: 360, dampingRatio: 0.7 },
         push: { response: 420, dampingRatio: 0.75 },
         pushGap: 8,
@@ -118,7 +119,31 @@ export const DEFAULT_LAUNCH_SETTINGS: LaunchSettings = {
     },
 }
 
-let settings = DEFAULT_LAUNCH_SETTINGS
+const STYLE_KEY = 'ppos:launch-style'
+
+function isLaunchStyle(value: string | null): value is LaunchStyle {
+    return value === 'ripple' || value === 'pop' || value === 'ios' || value === 'pulse' || value === 'pulse-v2'
+}
+
+function readStyle(): LaunchStyle {
+    try {
+        const value = localStorage.getItem(STYLE_KEY)
+        if (isLaunchStyle(value)) return value
+    } catch {
+        return DEFAULT_LAUNCH_SETTINGS.style
+    }
+    return DEFAULT_LAUNCH_SETTINGS.style
+}
+
+function writeStyle(style: LaunchStyle) {
+    try {
+        localStorage.setItem(STYLE_KEY, style)
+    } catch {
+        return
+    }
+}
+
+let settings: LaunchSettings = { ...DEFAULT_LAUNCH_SETTINGS, style: readStyle() }
 const listeners = new Set<() => void>()
 
 export function getLaunchSettings() {
@@ -127,6 +152,7 @@ export function getLaunchSettings() {
 
 export function setLaunchSettings(next: LaunchSettings) {
     settings = next
+    writeStyle(next.style)
     for (const listener of listeners) listener()
 }
 

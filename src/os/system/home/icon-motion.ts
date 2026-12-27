@@ -70,11 +70,10 @@ function falloff(distance: number) {
     return t * t * (3 - 2 * t)
 }
 
-export function layoutCenter(node: HTMLElement, motion: IconMotion) {
-    const rect = node.getBoundingClientRect()
+export function layoutCenter(node: HTMLElement) {
     return {
-        x: rect.left + rect.width / 2 - motion.x,
-        y: rect.top + rect.height / 2 - motion.y,
-        size: rect.width,
+        x: node.offsetLeft + node.offsetWidth / 2,
+        y: node.offsetTop + node.offsetHeight / 2,
+        size: node.offsetWidth,
     }
 }

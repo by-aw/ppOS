@@ -11,7 +11,7 @@ export function usePulsePress(rootRef: RefObject<HTMLElement | null>) {
         (event: PointerEvent<HTMLElement>) => {
             const root = rootRef.current
             const settings = getLaunchSettings()
-            if (!root || settings.style !== 'pulse' || prefersReducedMotion()) return
+            if (!root || (settings.style !== 'pulse' && settings.style !== 'pulse-v2') || prefersReducedMotion()) return
             if (!(event.target instanceof Element)) return
             const pressable = event.target.closest<HTMLElement>(PRESSABLE_SELECTOR)
             if (!pressable) return

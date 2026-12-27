@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="UTF-8"><title>Corner GPU regression</title></head><body>
+<button id="run">Test GPU renderer</button><pre id="result">Ready</pre><canvas id="output" width="590" height="1060" style="width:295px;height:530px"></canvas>
+<script type="module">
+import { createEdgeGPU } from '/src/os/system/device/canvas-edge-gpu.ts'
+document.querySelector('#run').onclick = () => {
+    const result = document.querySelector('#result')
+    const prototype = WebGL2RenderingContext.prototype
+    const originalUpload = prototype.texElementSubImage2D
+    const originalBuffer = prototype.bufferData
+    let uploads = 0, meshes = 0
+    // Emulate only the unavailable DOM-snapshot upload with a standard canvas
+    // texture. The actual production shaders, caching, and draw path run unchanged.
+    prototype.texElementSubImage2D = function(target, level, x, y, element) {
+        uploads++
+        this.texSubImage2D(target, level, x, y, this.RGBA, this.UNSIGNED_BYTE, element)
+    }
+    prototype.bufferData = function(...args) { meshes++; return originalBuffer.apply(this, args) }
+    let renderer
+    const source = document.createElement('canvas')
+    try {
+        source.width = 590; source.height = 2000
+        source.style.cssText = 'position:absolute;left:-10000px;width:590px;height:2000px'
+        document.body.append(source)
+        const ctx = source.getContext('2d')
+        ctx.fillStyle = 'red'; ctx.fillRect(0, 0, 590, 1000)
+        ctx.fillStyle = 'blue'; ctx.fillRect(0, 1000, 590, 1000)
+        ctx.clearRect(400, 100, 100, 100)
+        ctx.fillStyle = 'rgba(235,235,235,.5)'; ctx.fillRect(400, 100, 100, 100)
+        const canvas = document.querySelector('#output')
+        canvas.captureElementImage = () => ({width:590, height:2000, close(){}})
+        renderer = createEdgeGPU(canvas)
+        if (!renderer) throw Error('WebGL 2 unavailable')
+        renderer.upload(source, 1)
+        const gl = canvas.getContext('webgl2')
+        const pixel = new Uint8Array(4)
+        renderer.draw(590,1060,132,1,.8,2,0)
+        gl.readPixels(295,530,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+        if (pixel[0] < 250 || pixel[2] > 5) throw Error('Texture orientation / top sample failed: '+pixel)
+        gl.readPixels(450,910,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+        if (Math.abs(pixel[0] - 118) > 2 || Math.abs(pixel[3] - 128) > 2) throw Error('Premultiplied alpha failed: '+pixel)
+        renderer.draw(590,1060,132,1,.8,2,800,0)
+        gl.readPixels(30,60,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+        if (pixel[2] < 250) throw Error('Bottom rest identity failed: '+pixel)
+        for (let scroll = 1; scroll <= 800; scroll++) renderer.draw(590,1060,132,1,.8,2,scroll)
+        gl.readPixels(295,530,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+        if (pixel[2] < 250 || pixel[0] > 5) throw Error('Scroll uniform / bottom sample failed: '+pixel)
+        gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+        if (pixel[3] !== 0) throw Error('Display corner clipping failed: '+pixel)
+        if (uploads !== 1 || meshes !== 1) throw Error('Scroll rebuilt cached resources: '+JSON.stringify({uploads,meshes}))
+        renderer.draw(590,1060,132,0,.8,2,800)
+        gl.readPixels(40,5,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+        if (pixel[2] < 250) throw Error('Live morph strength did not update')
+        renderer.draw(590,1060,80,1,.8,2,800)
+        gl.readPixels(60,5,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+        if (pixel[2] < 250) throw Error('Live radius did not update')
+        if (uploads !== 1 || meshes !== 3) throw Error('Live tweaks invalidated texture: '+JSON.stringify({uploads,meshes}))
+        if (gl.getError() !== gl.NO_ERROR) throw Error('WebGL error')
+        result.textContent = 'PASS: shader compile, texture orientation, scroll position, transparent corners, premultiplied alpha, bottom rest identity.\n802 scroll draws: 1 texture upload, 1 mesh upload. Live strength and radius: updated without texture upload.'
+    } catch (error) { result.textContent = 'FAIL: '+error.message }
+    finally {
+        prototype.texElementSubImage2D = originalUpload
+        prototype.bufferData = originalBuffer
+        source.remove()
+        renderer?.dispose()
+    }
+}
+</script></body></html>

@@ -1,0 +1,14 @@
+---
+description: Images and text in the mobile OS must not be selectable or draggable
+globs: "**/*.{tsx,css,html}"
+alwaysApply: false
+---
+
+# Non-draggable media
+
+This is a mobile OS shell. Text and images must not be selected, dragged, or saved via the browser callout.
+
+- Keep the global rules in `src/index.css` (`user-select`, `-webkit-user-select`, `-webkit-user-drag`, `-webkit-touch-callout` on `html`/`body`, and the same drag/callout rules on `img`, `svg`, `picture`, `video`, `canvas`).
+- Every new `img` (and equivalent media element) must set `draggable={false}`.
+- Do not add `user-select: text` or `draggable` defaults that re-enable selection or dragging on chrome, icons, wallpapers, or labels.
+- Text fields that must accept a caret (`input`, `textarea`, `contentEditable`) are the only exception, and the exception stays on that control.

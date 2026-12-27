@@ -1,0 +1,16 @@
+---
+description: Verify frontend changes in the isolated browser and isolate the surface under test
+alwaysApply: true
+---
+
+# Frontend verification
+
+After a change to UI, layout, styling, motion, or rendered data, verify it in the Cursor isolated browser before finishing.
+
+- Use the cursor-ide-browser tools. Exercise the changed flow: click, type, navigate. A single screenshot is not verification.
+- Check routes and states that share the changed data or components.
+- Fix what the check finds, then check again.
+
+While verifying, isolate the surface under test. Hide or skip wallpapers, unrelated apps, status chrome, and other components that are not part of the change. Do that in the running view or with a temporary local edit.
+
+Restore anything hidden before finishing. Leave the diff limited to the requested change.

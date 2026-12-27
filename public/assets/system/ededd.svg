@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="250" height="182" viewBox="0 0 250 182" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Capsule" filter="url(#filter0_d_0_26)">
+<use xlink:href="#stroke0_0_26" fill="white" fill-opacity="0.69" shape-rendering="crispEdges"/>
+<mask id="stroke1_0_26" fill="white">
+<use xlink:href="#stroke0_0_26"/>
+</mask>
+<path d="M129.651 21C143.049 21 154.577 20.9735 163.878 22.0439C173.54 23.1561 182.959 25.6421 191.221 32.1641C203.71 42.0245 211 57.0731 211 73C211 88.927 203.71 103.976 191.221 113.836C182.959 120.358 173.54 122.844 163.878 123.956C154.577 125.026 143.049 125 129.651 125H120.349C106.951 125 95.4226 125.026 86.1221 123.956C76.4603 122.844 67.0409 120.358 58.7793 113.836C46.2895 103.976 39 88.927 39 73C39 57.073 46.2895 42.0245 58.7793 32.1641C67.0408 25.6421 76.4603 23.1561 86.1221 22.0439C95.4226 20.9735 106.951 21 120.349 21H129.651Z" stroke-width="2.87599" stroke="white" shape-rendering="crispEdges" mask="url(#stroke1_0_26)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_26" x="0" y="0" width="250" height="182" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="18"/>
+<feGaussianBlur stdDeviation="19.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.02 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_26"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_26" result="shape"/>
+</filter>
+<path id="stroke0_0_26" d="M129.651 21C143.049 21 154.577 20.9735 163.878 22.0439C173.54 23.1561 182.959 25.6421 191.221 32.1641C203.71 42.0245 211 57.0731 211 73C211 88.927 203.71 103.976 191.221 113.836C182.959 120.358 173.54 122.844 163.878 123.956C154.577 125.026 143.049 125 129.651 125H120.349C106.951 125 95.4226 125.026 86.1221 123.956C76.4603 122.844 67.0409 120.358 58.7793 113.836C46.2895 103.976 39 88.927 39 73C39 57.073 46.2895 42.0245 58.7793 32.1641C67.0408 25.6421 76.4603 23.1561 86.1221 22.0439C95.4226 20.9735 106.951 21 120.349 21H129.651Z"/>
+</defs>
+</svg>

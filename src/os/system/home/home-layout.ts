@@ -5,5 +5,5 @@ export const HOME_GRID: readonly (readonly AppIconId[])[] = [
     ['weather', 'clock', 'video-call'],
     ['books', 'notes', 'photos', 'app-market'],
     ['wallet', 'mail', 'calendar'],
-    ['music', 'calculator', 'health'],
+    ['music', 'calculator', 'health', 'build'],
 ]

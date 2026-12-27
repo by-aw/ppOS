@@ -1,0 +1,8 @@
+.screen-stack { position: absolute; inset: 0; overflow: visible; isolation: isolate; overscroll-behavior-x: contain; }
+.screen-stack-root, .screen-stack-detail { position: absolute; inset: 0; background: #f4f4f5; }
+.screen-stack-root { z-index: 0; }
+.screen-stack-detail { z-index: 1; box-shadow: -18px 0 36px rgb(0 0 0 / .16); }
+.screen-stack-shade { position: absolute; inset: 0; z-index: 10; opacity: 0; background: black; pointer-events: none; }
+.screen-stack[data-active='true'] .screen-stack-root { will-change: transform; }
+.screen-stack[data-active='true'] .screen-stack-detail { will-change: transform; }
+.screen-stack-edge { position: absolute; z-index: 10; left: 0; top: 0; bottom: 48px; width: 24px; touch-action: pan-y; }

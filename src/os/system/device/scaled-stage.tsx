@@ -16,7 +16,7 @@ export default function ScaledStage({ fit, stage, maxScale, className, style, ch
     const { ref, scale } = useFitScale<HTMLElement>(fit, maxScale)
 
     return (
-        <main ref={ref} className={cn('flex h-dvh w-full items-center justify-center overflow-hidden', className)} style={style}>
+        <main ref={ref} className={cn('flex h-dvh w-full items-center justify-center overflow-clip', className)} style={style}>
             <div className='relative shrink-0' style={{ width: stage.width * scale, height: stage.height * scale }}>
                 <div
                     className='absolute top-0 left-0 origin-top-left'

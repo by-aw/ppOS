@@ -1,16 +1,32 @@
+import type { KeyboardEvent, PointerEvent } from 'react'
+import { cn } from '../../../lib/cn'
+
 type HomeIndicatorProps = {
-    onPress: () => void
+    pressed: boolean
+    revealOnHover: boolean
+    onPointerDown: (event: PointerEvent<HTMLButtonElement>) => void
+    onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => void
 }
 
-export default function HomeIndicator({ onPress }: HomeIndicatorProps) {
+export default function HomeIndicator({ pressed, revealOnHover, onPointerDown, onKeyDown }: HomeIndicatorProps) {
     return (
-        <button
-            type='button'
-            aria-label='Go home'
-            onClick={onPress}
-            className='absolute bottom-3 left-1/2 z-10 flex h-8 w-55 -translate-x-1/2 cursor-pointer items-center'
-        >
-            <span className='h-2.5 w-full rounded-full bg-black/40' />
-        </button>
+        <div data-home-indicator className='group absolute inset-x-0 bottom-0 z-20 h-12'>
+            <div aria-hidden className='pointer-events-none flex h-full items-end justify-center pb-[23px]'>
+                <span
+                    data-pressed={pressed ? '' : undefined}
+                    className={cn(
+                        'h-2.5 w-55 rounded-full bg-black/40 transition-[transform,background-color,opacity] duration-200 ease-out data-pressed:scale-x-110 data-pressed:bg-black/55',
+                        revealOnHover ? 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100' : 'invisible',
+                    )}
+                />
+            </div>
+            <button
+                type='button'
+                aria-label='Go home'
+                onPointerDown={onPointerDown}
+                onKeyDown={onKeyDown}
+                className='absolute inset-0 cursor-pointer touch-none'
+            />
+        </div>
     )
 }

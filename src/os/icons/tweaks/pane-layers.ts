@@ -7,6 +7,7 @@ const BLENDS: Record<string, IconBlend> = {
     'Plus lighter': 'plus-lighter',
     Screen: 'screen',
     Overlay: 'overlay',
+    'Soft light': 'soft-light',
 }
 
 const SHELL_TITLES: Record<ShellId, string> = {

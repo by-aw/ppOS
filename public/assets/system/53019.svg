@@ -1,0 +1,22 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="155.875" height="155.875" viewBox="0 0 155.875 155.875" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2121455001">
+<foreignObject x="0" y="-4" width="155.875" height="159.875"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(12.5px);clip-path:url(#bgblur_0_0_4_clip_path);height:100%;width:100%"></div></foreignObject><g id="Ellipse 2243" filter="url(#filter0_d_0_4)" data-figma-bg-blur-radius="25">
+<circle cx="77.9375" cy="59.9375" r="38.9375" fill="white" fill-opacity="0.69" shape-rendering="crispEdges"/>
+<circle cx="77.9375" cy="59.9375" r="38.2185" stroke="white" stroke-width="1.43799" shape-rendering="crispEdges"/>
+</g>
+<path id="Union" d="M72.3648 65.6296C68.746 61.9211 64.855 57.0329 64.855 51.8045C64.855 49.003 67.2046 44.6175 70.8585 44.6175C73.5018 44.6177 78.2804 50.874 77.2946 53.3995C76.8625 54.6642 75.9048 55.8336 75.2031 56.9756C73.8671 59.2568 79.2574 64.2153 81.676 62.9917C83.0278 62.2741 84.7227 60.9136 86.3908 60.9136C88.8429 60.9136 94.9722 64.5797 94.9724 67.0297C94.9724 70.4257 90.254 72.6096 87.2398 72.6096C81.9724 72.6095 75.8606 69.1751 72.3648 65.6296Z" fill="#565656"/>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="0" y="-4" width="155.875" height="159.875" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="18"/>
+<feGaussianBlur stdDeviation="19.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.02 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_0_4_clip_path" transform="translate(0 4)"><circle cx="77.9375" cy="59.9375" r="38.9375"/>
+</clipPath></defs>
+</svg>

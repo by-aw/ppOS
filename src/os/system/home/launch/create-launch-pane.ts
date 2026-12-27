@@ -9,7 +9,7 @@ import {
     type LaunchStyle,
 } from './launch-settings'
 
-const STYLE_OPTIONS: Record<string, LaunchStyle> = { Ripple: 'ripple', Pop: 'pop', iOS: 'ios', Pulse: 'pulse' }
+const STYLE_OPTIONS: Record<string, LaunchStyle> = { Ripple: 'ripple', Pop: 'pop', iOS: 'ios', Pulse: 'pulse', 'Pulse v2': 'pulse-v2' }
 const DURATION = { min: 0, max: 1000, step: 10 } as const
 const BLUR = { min: 0, max: 40, step: 1 } as const
 const ENTER_SCALE = { min: 0.5, max: 1.5, step: 0.01 } as const

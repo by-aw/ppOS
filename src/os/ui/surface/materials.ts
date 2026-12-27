@@ -12,6 +12,12 @@ export interface Material {
     shadows: readonly DropShadow[]
 }
 
+export const GLASS_MATERIAL: Material = {
+    blur: 'backdrop-blur-[50px]',
+    fills: ['bg-white/69', 'rounded-full border-[1.4px] border-white'],
+    shadows: [{ x: 0, y: 18, radius: 39, color: '#000000', opacity: 0.02 }],
+}
+
 export const DOCK_MATERIAL: Material = {
     blur: 'backdrop-blur-[22px]',
     fills: ['bg-[#ff0000]/7', 'bg-black/35'],

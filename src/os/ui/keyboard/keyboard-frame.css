@@ -1,0 +1,4 @@
+.app-viewport {
+    position: absolute;
+    inset: 0 0 var(--keyboard-inset, 0px);
+}

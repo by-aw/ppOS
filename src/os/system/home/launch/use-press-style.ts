@@ -15,7 +15,7 @@ function pressStyle(settings: LaunchSettings): PressStyle {
             '--icon-press-duration': `${settings.ios.pressDuration}ms`,
         }
     }
-    if (settings.style === 'pulse') {
+    if (settings.style === 'pulse' || settings.style === 'pulse-v2') {
         return {
             '--icon-press-scale': '1',
             '--icon-press-brightness': '1',

@@ -10,6 +10,12 @@ export const ENTER_BLUR = 8
 export const REDUCED_FADE = 150
 export const FADE_OUT: Keyframe[] = [{ opacity: 1 }, { opacity: 0 }]
 
+export function fadeOutFrames(node: HTMLElement): Keyframe[] {
+    // Fade the blended image itself, preserving its configured opacity. An
+    // animated parent would isolate the reflection from the icon background.
+    return [{ opacity: getComputedStyle(node).opacity }, { opacity: 0 }]
+}
+
 export function enterDuration(settings: LaunchSettings) {
     if (morphsFromIcon(settings.style)) return springTiming(settings.ios.spring).duration
     return settings[settings.style].enterDuration
@@ -36,7 +42,7 @@ export function animateEnter(layer: HTMLElement, origin: LaunchOrigin, settings:
 function animateIosEnter(layer: HTMLElement, origin: LaunchOrigin, settings: IosSettings) {
     const animations = animateWindowFrame(layer, origin, 'open', settings)
     const fade = (node: HTMLElement | null, duration: number, delay = 0) => {
-        if (node) animations.push(node.animate(FADE_OUT, { delay, duration, easing: 'linear', fill: 'forwards' }))
+        if (node) animations.push(node.animate(fadeOutFrames(node), { delay, duration, easing: 'linear', fill: 'forwards' }))
     }
 
     fade(layer.querySelector<HTMLElement>(SPLASH_GLYPH_SELECTOR), settings.glyphFade)

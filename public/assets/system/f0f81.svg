@@ -1,0 +1,23 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="563" height="168" viewBox="0 0 563 168" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<foreignObject x="-61" y="-79" width="685" height="290"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(50px);clip-path:url(#bgblur_0_0_5_clip_path);height:100%;width:100%"></div></foreignObject><g id="Union" filter="url(#filter0_d_0_5)" data-figma-bg-blur-radius="100">
+<use xlink:href="#stroke0_0_5" fill="white" fill-opacity="0.69" shape-rendering="crispEdges"/>
+<mask id="stroke1_0_5" fill="white">
+<use xlink:href="#stroke0_0_5"/>
+</mask>
+<path d="M453.603 21C465.197 21 475.173 20.977 483.222 21.9033C491.583 22.8658 499.734 25.0171 506.884 30.6611C517.692 39.1942 524 52.2171 524 66C524 79.7829 517.692 92.8058 506.884 101.339C499.734 106.983 491.583 109.134 483.222 110.097C475.173 111.023 465.197 111 453.603 111L109.398 111C97.8042 111 87.8278 111.023 79.7793 110.097C71.418 109.134 63.2657 106.983 56.1162 101.339C45.3079 92.8058 39 79.7829 39 66C39 52.2171 45.3079 39.1942 56.1162 30.6611C63.2657 25.017 71.418 22.8658 79.7793 21.9033C87.8278 20.977 97.8042 21 109.398 21L453.603 21Z" stroke-width="2.87599" stroke="white" shape-rendering="crispEdges" mask="url(#stroke1_0_5)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_5" x="-61" y="-79" width="685" height="290" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="18"/>
+<feGaussianBlur stdDeviation="19.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.02 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_5"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_5" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_0_5_clip_path" transform="translate(61 79)"><path d="M453.603 21.0001C465.197 21 475.173 20.9771 483.222 21.9034C491.583 22.8658 499.734 25.0172 506.884 30.6612C517.692 39.1942 524 52.2171 524 66.0001C524 79.783 517.692 92.8059 506.884 101.339C499.734 106.983 491.583 109.134 483.222 110.097C475.173 111.023 465.197 111 453.603 111L109.398 111C97.8042 111 87.8278 111.023 79.7793 110.097C71.418 109.134 63.2657 106.983 56.1162 101.339C45.3079 92.8059 39 79.783 39 66.0001C39 52.2172 45.3079 39.1942 56.1162 30.6612C63.2657 25.0171 71.418 22.8658 79.7793 21.9034C87.8278 20.9771 97.8042 21.0001 109.398 21.0001L453.603 21.0001Z"/>
+</clipPath><path id="stroke0_0_5" d="M453.603 21C465.197 21 475.173 20.977 483.222 21.9033C491.583 22.8658 499.734 25.0171 506.884 30.6611C517.692 39.1942 524 52.2171 524 66C524 79.7829 517.692 92.8058 506.884 101.339C499.734 106.983 491.583 109.134 483.222 110.097C475.173 111.023 465.197 111 453.603 111L109.398 111C97.8042 111 87.8278 111.023 79.7793 110.097C71.418 109.134 63.2657 106.983 56.1162 101.339C45.3079 92.8058 39 79.7829 39 66C39 52.2171 45.3079 39.1942 56.1162 30.6611C63.2657 25.017 71.418 22.8658 79.7793 21.9033C87.8278 20.977 97.8042 21 109.398 21L453.603 21Z"/>
+</defs>
+</svg>

@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="155.875" height="155.875" viewBox="0 0 155.875 155.875" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2121455001">
+<foreignObject x="0" y="-4" width="155.875" height="159.875"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(12.5px);clip-path:url(#bgblur_0_0_4_clip_path);height:100%;width:100%"></div></foreignObject><g id="Ellipse 2243" filter="url(#filter0_d_0_4)" data-figma-bg-blur-radius="25">
+<circle cx="77.9375" cy="59.9375" r="38.9375" fill="white" fill-opacity="0.69" shape-rendering="crispEdges"/>
+<circle cx="77.9375" cy="59.9375" r="38.2185" stroke="white" stroke-width="1.43799" shape-rendering="crispEdges"/>
+</g>
+<g id="Frame 2121455021">
+<path id="&#244;&#128;&#133;&#188;" d="M66.38 51.715C65.481 50.8159 65.452 49.3078 66.38 48.3797C67.2936 47.4662 68.8162 47.4807 69.7153 48.3797L77.9375 56.6019L86.1452 48.3942C87.0588 47.4807 88.5814 47.4662 89.495 48.3797C90.4085 49.2933 90.394 50.8159 89.4805 51.7295L81.2728 59.9372L89.495 68.1594C90.394 69.0585 90.4085 70.5811 89.495 71.4947C88.5669 72.4227 87.0588 72.3937 86.1597 71.4947L77.9375 63.2725L69.7153 71.4947C68.8162 72.3937 67.2936 72.4082 66.38 71.4947C65.4665 70.5811 65.481 69.0585 66.38 68.1594L74.6022 59.9372L66.38 51.715Z" fill="#565656"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_4" x="0" y="-4" width="155.875" height="159.875" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="18"/>
+<feGaussianBlur stdDeviation="19.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.02 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_4"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_4" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_0_4_clip_path" transform="translate(0 4)"><circle cx="77.9375" cy="59.9375" r="38.9375"/>
+</clipPath></defs>
+</svg>

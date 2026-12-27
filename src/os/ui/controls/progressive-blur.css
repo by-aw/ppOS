@@ -1,0 +1,5 @@
+.progressive-blur { position: absolute; pointer-events: none; }
+.progressive-blur > span { position: absolute; inset: 0; -webkit-backdrop-filter: blur(var(--blur-radius)); backdrop-filter: blur(var(--blur-radius)); -webkit-mask-image: linear-gradient(var(--blur-direction), transparent var(--blur-start), #000 var(--blur-end)); mask-image: linear-gradient(var(--blur-direction), transparent var(--blur-start), #000 var(--blur-end)); }
+@supports (-webkit-touch-callout: none) {
+    .progressive-blur > span { top: calc(var(--blur-radius) * 2 * var(--blur-inset-top, 0)); bottom: calc(var(--blur-radius) * 2 * var(--blur-inset-bottom, 0)); }
+}

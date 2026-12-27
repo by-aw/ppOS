@@ -1,0 +1,29 @@
+agentation-timeline — a modified copy of Agentation
+=====================================================
+
+This is a modified version of Agentation (https://github.com/benjitaylor/agentation),
+Copyright (c) 2026 Benji Taylor, licensed under the PolyForm Shield License 1.0.0
+(see LICENSE and package/LICENSE, which are kept unchanged and must accompany any copy).
+
+Required Notice: Copyright (c) 2026 Benji Taylor (https://github.com/benjitaylor/agentation)
+
+Base: commit 0e3236eb1a0f5577852ab7bb5121f5dd46d42f1d (2026-09-21), npm agentation 3.1.2.
+Purpose: personal, non-competing development use (local clone; not published).
+
+Modifications:
+- package/src/timeline/: new. Animation session recorder (getAnimations polling,
+  WAAPI + rAF/JS-motion sampling, retrigger coalescing), virtual clock (installClock),
+  grouping/lanes/filters, scrub, frame step, speed, loop and markers, plain-language
+  motion descriptions + glossary, visibility heuristic ("no visible effect" rows hidden
+  by default), per-origin user hide rules (localStorage), and true scrubbing (ended/cancelled
+  runs rebuilt as paused replay animations; JS motion samples applied; "show outlines" toggle).
+- package/src/components/page-toolbar-css/index.tsx: Timeline toolbar button + panel;
+  `timeline` / `timelineDefaultOpen` props; annotations capture `motion`
+  (timeline time, frame, paused, measured animated values, related animations);
+  copy/send outputs append the session log; webhook "submit" payload gains
+  `animationSession`.
+- package/src/types.ts: Annotation.motion (optional).
+- package/src/utils/generate-output.ts: **Motion:** line per annotation.
+- package/src/index.ts: exports timeline APIs.
+- mcp/src/{types.ts,server/mcp.ts,server/sqlite.ts}: store and return Annotation.motion.
+- demo-timeline/: Vite + React 19 demo and Playwright e2e script.

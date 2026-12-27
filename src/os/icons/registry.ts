@@ -1,5 +1,6 @@
 import { appMarket } from './specs/app-market'
 import { books } from './specs/books'
+import { build } from './specs/build'
 import { calculator } from './specs/calculator'
 import { calendar } from './specs/calendar'
 import { camera } from './specs/camera'
@@ -26,6 +27,7 @@ export const APP_ICONS: Record<AppIconId, AppIconSpec> = {
     clock,
     'video-call': videoCall,
     books,
+    build,
     notes,
     photos,
     'app-market': appMarket,

@@ -1,6 +1,6 @@
 import { springTiming } from '../../../../lib/spring'
 import type { IosSettings } from './launch-settings'
-import { syncStart, timelineNow, type LaunchOrigin } from './motion-utils'
+import type { LaunchOrigin } from './motion-utils'
 import { closeTiming } from './window-frame'
 import { closingOrigin } from './exit-motion'
 
@@ -11,22 +11,29 @@ function backdropFilter(settings: IosSettings) {
 }
 
 export function animateIosHome(home: HTMLElement, launchOrigin: LaunchOrigin, settings: IosSettings) {
-    const startTime = timelineNow()
     const transformOrigin = `${launchOrigin.x}px ${launchOrigin.y}px`
+    return [
+        home.animate(
+            [
+                { transformOrigin, scale: 1, filter: 'blur(0px) brightness(1)' },
+                { transformOrigin, scale: settings.homeScale, filter: backdropFilter(settings) },
+            ],
+            { ...springTiming(settings.spring), fill: 'forwards' },
+        ),
+    ]
+}
 
-    syncStart(
-        [
-            home.animate(
-                [
-                    { transformOrigin, scale: 1, filter: 'blur(0px) brightness(1)' },
-                    { transformOrigin, scale: settings.homeScale, filter: backdropFilter(settings) },
-                ],
-                { ...springTiming(settings.spring), fill: 'forwards' },
-            ),
-        ],
-        startTime,
-    )
-    return startTime
+export function animateHomeReverse(home: HTMLElement, launchOrigin: LaunchOrigin, settings: IosSettings) {
+    const transformOrigin = `${launchOrigin.x}px ${launchOrigin.y}px`
+    return [
+        home.animate(
+            [
+                { transformOrigin, scale: settings.homeScale, filter: backdropFilter(settings) },
+                { transformOrigin, scale: 1, filter: 'blur(0px) brightness(1)' },
+            ],
+            { ...springTiming(settings.spring), fill: 'both' },
+        ),
+    ]
 }
 
 export function animateIosReturn(home: HTMLElement, icon: HTMLElement | null, launchOrigin: LaunchOrigin, settings: IosSettings) {
